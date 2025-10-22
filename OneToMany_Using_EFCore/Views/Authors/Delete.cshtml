@@ -1,0 +1,42 @@
+﻿@using OneToMany_Using_EFCore.Models 
+
+@model Author
+
+@{
+    ViewData["Title"] = "Delete Author";
+}
+
+<h1>Delete Author</h1>
+
+<h4>Are you sure you want to delete this author?</h4>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <h4>@Model.Name</h4>
+
+        <h6 class="text-muted">Books:</h6>
+        @if (Model.Books != null && Model.Books.Any())
+        {
+            <ul>
+                @foreach (var b in Model.Books)
+                {
+                    <li>@b.Title</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p><em>No books</em></p>
+        }
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="AuthorId" />
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+

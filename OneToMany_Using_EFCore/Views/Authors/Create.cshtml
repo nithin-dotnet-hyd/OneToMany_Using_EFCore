@@ -1,0 +1,33 @@
+﻿@using OneToMany_Using_EFCore.Models 
+@model Author
+
+@{
+    ViewData["Title"] = "Create Author";
+}
+
+<h1>Create Author</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Book Titles (comma separated)</label>
+        <input name="booksCsv" class="form-control" placeholder="Book1, Book2, Book3" />
+        <small class="form-text text-muted">
+            Separate multiple titles with commas.
+        </small>
+    </div>
+
+    <button type="submit" class="btn btn-success">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

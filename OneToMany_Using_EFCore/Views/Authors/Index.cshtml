@@ -1,0 +1,53 @@
+﻿@using OneToMany_Using_EFCore.Models
+@model IEnumerable<Author>
+
+@{
+    ViewData["Title"] = "Authors";
+}
+
+<h1>Authors</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Create New Author</a>
+</p>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Books</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var author in Model)
+        {
+            <tr>
+                <td>@author.Name</td>
+                <td>
+                    @if (author.Books != null && author.Books.Any())
+                    {
+                        <ul class="mb-0">
+                            @foreach (var book in author.Books)
+                            {
+                                <li>@book.Title</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <em>No books</em>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@author.AuthorId"
+                       class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@author.AuthorId"
+                       class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@author.AuthorId"
+                       class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
